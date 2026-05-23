@@ -1,0 +1,91 @@
+<UserControl x:Class="MediLink.Views.Patients.PatientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F4F7FB">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Patients"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#17202A" />
+
+            <TextBlock Text="Manage patient records"
+                       FontSize="14"
+                       Foreground="#687887"
+                       Margin="0,6,0,24" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#D7E2EC"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,0,0,16">
+
+            <DockPanel>
+                <Button Content="Add Patient"
+                        DockPanel.Dock="Right"
+                        Width="120"
+                        Height="36"
+                        Background="#0F6B7A"
+                        Foreground="White"
+                        BorderThickness="0" />
+
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Height="36"
+                         Width="320"
+                         VerticalContentAlignment="Center"
+                         Padding="10,0"
+                         ToolTip="Search patients" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#D7E2EC"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+
+            <DataGrid ItemsSource="{Binding Patients}"
+                      SelectedItem="{Binding SelectedPatient}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Patient No."
+                                        Binding="{Binding PatientNumber}"
+                                        Width="120" />
+
+                    <DataGridTextColumn Header="Full Name"
+                                        Binding="{Binding FullName}"
+                                        Width="*" />
+
+                    <DataGridTextColumn Header="Gender"
+                                        Binding="{Binding Gender}"
+                                        Width="100" />
+
+                    <DataGridTextColumn Header="Phone"
+                                        Binding="{Binding Phone}"
+                                        Width="140" />
+
+                    <DataGridTextColumn Header="Emergency Contact"
+                                        Binding="{Binding EmergencyContact}"
+                                        Width="180" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
+

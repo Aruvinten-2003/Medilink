@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MediLink/MediLink.vcxproj" Id="e42b01c8-b0d1-4936-9715-26276fdb9916" />
+</Solution>

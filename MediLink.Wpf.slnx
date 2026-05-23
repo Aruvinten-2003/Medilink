@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MediLink.Desktop/MediLink.Desktop.csproj" />
+  <Project Path="MediLink.Tests/MediLink.Tests.csproj" />
+</Solution>

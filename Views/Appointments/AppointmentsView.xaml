@@ -1,0 +1,44 @@
+<UserControl x:Class="MediLink.Views.Appointments.AppointmentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F4F7FB">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Appointments" FontSize="28" FontWeight="Bold" Foreground="#17202A" />
+            <TextBlock Text="Schedule and manage patient visits" FontSize="14" Foreground="#687887" Margin="0,6,0,24" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D7E2EC" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="{Binding PatientId}" Width="90" Height="36" Margin="0,0,10,0" ToolTip="Patient ID" />
+                <TextBox Text="{Binding DoctorId}" Width="90" Height="36" Margin="0,0,10,0" ToolTip="Doctor ID" />
+                <TextBox Text="{Binding Reason}" Width="280" Height="36" Margin="0,0,10,0" ToolTip="Reason" />
+                <Button Content="Add Appointment" Command="{Binding AddAppointmentCommand}" Width="150" Height="36" Background="#0F6B7A" Foreground="White" BorderThickness="0" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#D7E2EC" BorderThickness="1" CornerRadius="8" Padding="16">
+            <DataGrid ItemsSource="{Binding Appointments}"
+                      SelectedItem="{Binding SelectedAppointment}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Date / Time" Binding="{Binding ScheduledAt}" Width="160" />
+                    <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientId}" Width="100" />
+                    <DataGridTextColumn Header="Doctor ID" Binding="{Binding DoctorId}" Width="100" />
+                    <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
+
+

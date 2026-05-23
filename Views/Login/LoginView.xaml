@@ -1,0 +1,66 @@
+<UserControl x:Class="MediLink.Views.Login.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F4F7FB">
+
+    <Grid>
+        <Border Width="420"
+                Padding="32"
+                Background="White"
+                BorderBrush="#D7E2EC"
+                BorderThickness="1"
+                CornerRadius="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <StackPanel>
+                <TextBlock Text="MediLink"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#0F6B7A"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="Hospital Management System"
+                           FontSize="14"
+                           Foreground="#687887"
+                           HorizontalAlignment="Center"
+                           Margin="0,6,0,28" />
+
+                <TextBlock Text="Username"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Height="38"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,0,14" />
+
+                <TextBlock Text="Password"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+
+                <PasswordBox x:Name="PasswordBox"
+                             Height="38"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,20" />
+
+                <Button Content="Login"
+                        Height="40"
+                        Background="#0F6B7A"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Command="{Binding LoginCommand}" />
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#C0392B"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,16,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
+
